@@ -12,6 +12,10 @@ app.use(cors());
 
 connectDB();
 
+app.get('/', (req, res) => {
+  res.json({ message: 'JHAIR Backend API is running!', status: 'online' });
+});
+
 app.use("/api/products", productRoute);
 app.use("/api/auth", authRoute);
 app.use("/api/admin", adminRoute);
