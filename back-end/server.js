@@ -1,10 +1,13 @@
+
 const express=require("express");
 const cors=require("cors");
+
 const connectDB = require("./config/db");
 const productRoute=require("./routes/productRoute");
 const authRoute=require("./routes/authRoute");
 const adminRoute = require("./routes/adminRoute");
 require("dotenv").config();
+console.log('MONGODB_URI from env:', process.env.MONGODB_URI);
 
 const app=express();
 app.use(express.json());
