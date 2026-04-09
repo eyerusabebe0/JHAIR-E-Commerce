@@ -1,24 +1,33 @@
-
-const express=require("express");
-const cors=require("cors");
-
-const connectDB = require("./config/db");
-const productRoute=require("./routes/productRoute");
-const authRoute=require("./routes/authRoute");
-const adminRoute = require("./routes/adminRoute");
 require("dotenv").config();
-console.log('MONGODB_URI from env:', process.env.MONGODB_URI);
+const express = require("express");
+const cors = require("cors");
+const connectDB = require("./config/db");
+const productRoute = require("./routes/productRoute");
+const authRoute = require("./routes/authRoute");
+const adminRoute = require("./routes/adminRoute");
 
-const app=express();
+const app = express();
 app.use(express.json());
 app.use(cors());
 
 connectDB();
 
-app.use("/api/products",productRoute);
-app.use("/api/auth",authRoute);
-app.use("/api/admin",adminRoute);
+app.use("/api/products", productRoute);
+app.use("/api/auth", authRoute);
+app.use("/api/admin", adminRoute);
 
-app.listen(5000,()=>{
-  console.log("Server is running on port 5000");
-})
+// Health check (optional)
+app.get("/", (req, res) => {
+  res.json({ message: "API is running!" });
+});
+
+// ✅ ONLY listen locally - NOT on Vercel
+if (process.env.NODE_ENV !== 'production') {
+  const PORT = 5000;
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
+
+// ✅ Export for Vercel
+module.exports = app;
